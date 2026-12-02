@@ -67,6 +67,10 @@ def entry_text() -> str:
         raise ValueError(f"entry is {len(text)} chars, must be 1-{MAX_CHARS}")
     if text.strip() != text or "\n" in text or not text.strip():
         raise ValueError("entry must be one clean, non-empty line")
+    # The tie-break goes to the smaller text in bytes, so the entry
+    # must be plain ASCII: one character is one byte, no surprises.
+    if len(text.encode("utf-8")) != len(text):
+        raise ValueError("entry must be ASCII so bytes equal characters")
     return text
 
 
